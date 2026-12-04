@@ -75,6 +75,9 @@
     ulib.mkStandaloneFlake {
       inherit self;
       name = "fpcalc";
+      # Chromaprint is LGPL-2.1-or-later; the catalog FFmpeg it links is
+      # GPL-3.0-or-later (x264, x265, dvdvideo, …), which governs the binary.
+      license = "GPL-3.0-or-later";
       dnsFallback = true; # reads http(s) URLs; opt into the Android DNS fallback
       # chromaprint ships no man page, so the binary carries no payload at all.
       smoke = [ "-version" ];
